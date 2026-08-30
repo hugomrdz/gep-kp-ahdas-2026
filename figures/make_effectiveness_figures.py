@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import matplotlib.patheffects as path_effects
 
 
 HERE = Path(__file__).resolve().parent
@@ -35,6 +36,7 @@ from figstyle import (  # noqa: E402
 )
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch, Rectangle  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
 from matplotlib.ticker import AutoMinorLocator  # noqa: E402
 
 
@@ -48,6 +50,7 @@ N_HOLDOUT = 300
 N_PER_CLASS = 75
 T_CRITICAL_975_DF29 = 2.04523
 TOLERANCE_PP = 0.001
+MIN_SOURCE_FONT_PT = 10.0
 
 EXPECTED_FAMILY = {
     ("Class", "DEF"): (99.7943, 0.0000),
@@ -170,6 +173,41 @@ def load_and_validate() -> dict[str, object]:
     assert int(differences.idxmax()) == 14
     assert abs(float(differences.max()) - 2.073) < TOLERANCE_PP
 
+    overall_values = {
+        "Class": float(overall_run_means["Class"].mean()),
+        "Global": float(overall_run_means["Global"].mean()),
+        "Specialist": float(specialist_run_means.mean()),
+        "Class-label rule": class_rule_overall,
+        "Universal MAXPW": universal_maxpw,
+    }
+    expected_overall = {
+        "Class": 99.8246,
+        "Global": 98.8292,
+        "Specialist": 99.8899,
+        "Class-label rule": 99.8638,
+        "Universal MAXPW": 93.3438,
+    }
+    print("Figure 2 plotted means (% of exact optimum):")
+    for label, observed in overall_values.items():
+        print(f"  {label:16s} {observed:.4f}")
+        if abs(observed - expected_overall[label]) > TOLERANCE_PP:
+            raise RuntimeError(f"{label} no longer matches its fixed target")
+
+    expected_class_rule = np.array([99.7943, 99.9260, 99.9036, 99.8315])
+    observed_class_rule = class_rule_by_family.to_numpy(dtype=float)
+    if not np.all(np.abs(observed_class_rule - expected_class_rule) <= TOLERANCE_PP):
+        raise RuntimeError("Per-family class-label values changed")
+    print("Figure 3 plotted values (% of exact optimum; delta in pp):")
+    for family in CLASSES:
+        class_mean = float(family_stats.loc[("Class", family), "mean"])
+        global_mean = float(family_stats.loc[("Global", family), "mean"])
+        rule_mean = float(class_rule_by_family.loc[family])
+        delta = class_mean - global_mean
+        print(
+            f"  {family:5s} Class={class_mean:.4f}  Global={global_mean:.4f}  "
+            f"Class-label={rule_mean:.4f}  delta={delta:+.2f}"
+        )
+
     return {
         "family_stats": family_stats,
         "class_rule_overall": class_rule_overall,
@@ -198,6 +236,25 @@ def prepare_axis(ax) -> None:
     ax.set_axisbelow(True)
     ax.grid(axis="y", which="major", alpha=0.3)
     ax.yaxis.set_minor_locator(AutoMinorLocator())
+
+
+def report_smallest_font(fig, name: str) -> float:
+    """Print and enforce the minimum visible source font for a figure."""
+
+    fig.canvas.draw()
+    visible_text = [
+        artist
+        for artist in fig.findobj(match=Text)
+        if artist.get_visible() and artist.get_text().strip()
+    ]
+    smallest = min(float(artist.get_fontsize()) for artist in visible_text)
+    print(f"{name} smallest visible source font = {smallest:.1f} pt")
+    if smallest < MIN_SOURCE_FONT_PT:
+        raise RuntimeError(
+            f"{name} uses {smallest:.1f} pt text; minimum is "
+            f"{MIN_SOURCE_FONT_PT:.1f} pt"
+        )
+    return smallest
 
 
 def save_and_report(fig, name: str) -> None:
@@ -265,7 +322,7 @@ def figure_overall_effectiveness(values: dict[str, object]) -> None:
         bar = ax.bar(
             position,
             mean,
-            width=0.50,
+            width=0.88,
             color=colour,
             edgecolor=edgecolour,
             linewidth=0.6,
@@ -285,20 +342,20 @@ def figure_overall_effectiveness(values: dict[str, object]) -> None:
             f"{mean:.2f}",
             ha="center",
             va="bottom",
-            fontsize=7,
+            fontsize=10,
             zorder=5,
         )
 
     class_rule = float(values["class_rule_overall"])
     universal_maxpw = float(values["universal_maxpw"])
-    class_line = ax.axhline(
+    ax.axhline(
         class_rule,
         color=C_BASELINE,
         linestyle="--",
         linewidth=0.9,
         zorder=2,
     )
-    maxpw_line = ax.axhline(
+    ax.axhline(
         universal_maxpw,
         color=C_BASELINE,
         linestyle=":",
@@ -311,55 +368,49 @@ def figure_overall_effectiveness(values: dict[str, object]) -> None:
         f"class-label: {class_rule:.2f}\n(uses label)",
         ha="right",
         va="top",
-        fontsize=6.2,
+        fontsize=10,
         color=C_BASELINE,
         linespacing=0.9,
+        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.15},
+        zorder=6,
     )
     ax.text(
         3.68,
-        universal_maxpw - 0.08,
+        universal_maxpw,
         f"MAXPW: {universal_maxpw:.2f}\n(label-free)",
         ha="right",
-        va="top",
-        fontsize=6.2,
+        va="center",
+        fontsize=10,
         color=C_BASELINE,
         linespacing=0.9,
+        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.15},
+        zorder=6,
     )
 
-    ax.text(0, 92.14, "uses family label", ha="center", va="bottom", fontsize=6.2)
-    ax.text(1, 92.14, "label-free", ha="center", va="bottom", fontsize=6.2)
+    ax.text(
+        0,
+        92.06,
+        "uses family\nlabel",
+        ha="center",
+        va="bottom",
+        fontsize=10,
+        linespacing=0.75,
+    )
+    ax.text(1, 92.14, "label-free", ha="center", va="bottom", fontsize=10)
     ax.set_xticks(
         positions,
         ["Class GEP\n(4 formulas)", "Global GEP\n(1 formula)", "Specialist\n(fitted)"],
     )
-    ax.set_ylabel(quality_axis_label(), labelpad=4)
+    ax.set_ylabel(quality_axis_label(), labelpad=4, fontsize=10)
     ax.set_ylim(92, 100.2)
     ax.set_yticks([92, 94, 96, 98, 100])
     ax.set_xlim(-0.55, 3.75)
-    ax.tick_params(axis="x", pad=4)
+    ax.tick_params(axis="x", pad=4, labelsize=10)
+    ax.tick_params(axis="y", labelsize=10)
     prepare_axis(ax)
-
-    legend_handles = [
-        Patch(
-            facecolor=C_SPECIALIST,
-            edgecolor="white",
-            hatch="///",
-            label="Specialist (fitted; in-sample)",
-        ),
-        Line2D([0], [0], color=C_BASELINE, linestyle="--", label="Class-label rule"),
-        Line2D([0], [0], color=C_BASELINE, linestyle=":", label="Universal MAXPW"),
-    ]
-    ax.legend(
-        handles=legend_handles,
-        loc="lower right",
-        bbox_to_anchor=(0.995, 0.27),
-        frameon=False,
-        ncol=1,
-        handlelength=1.55,
-        borderaxespad=0,
-    )
-    fig.subplots_adjust(left=0.14, right=0.99, bottom=0.23, top=0.94)
+    fig.subplots_adjust(left=0.16, right=0.99, bottom=0.28, top=0.91)
     assert np.allclose(fig.get_size_inches(), (FIG_W_FULL, 2.6))
+    report_smallest_font(fig, "f2_overall_effectiveness")
     save_and_report(fig, "f2_overall_effectiveness")
 
 
@@ -367,7 +418,7 @@ def figure_by_family(values: dict[str, object]) -> None:
     family_stats: pd.DataFrame = values["family_stats"]
     class_rule: pd.Series = values["class_rule_by_family"]
     positions = np.arange(len(CLASSES), dtype=float)
-    width = 0.28
+    width = 0.32
 
     class_means = np.array(
         [family_stats.loc[("Class", family), "mean"] for family in CLASSES]
@@ -418,36 +469,42 @@ def figure_by_family(values: dict[str, object]) -> None:
         label="Global GEP",
         zorder=3,
     )
-    ax.plot(
-        positions,
-        class_rule.to_numpy(),
-        linestyle="none",
-        marker="_",
-        markersize=12,
-        markeredgewidth=1.2,
-        color=C_BASELINE,
-        label="Class-label rule",
-        zorder=5,
-    )
+    for position, reference in zip(
+        positions, class_rule.to_numpy(dtype=float), strict=True
+    ):
+        reference_line = ax.hlines(
+            reference,
+            position - width,
+            position + width,
+            color=C_BASELINE,
+            linewidth=1.35,
+            zorder=7,
+        )
+        reference_line.set_path_effects(
+            [
+                path_effects.Stroke(linewidth=2.8, foreground="white"),
+                path_effects.Normal(),
+            ]
+        )
 
-    for bars, means, colour in (
-        (class_bars, class_means, C_CLASS),
-        (global_bars, global_means, C_GLOBAL),
+    for bars, means, colour, horizontal_shift in (
+        (class_bars, class_means, C_CLASS, -0.045),
+        (global_bars, global_means, C_GLOBAL, +0.045),
     ):
         for bar, mean in zip(bars, means, strict=True):
             ax.text(
-                bar.get_x() + bar.get_width() / 2,
-                mean - 0.085,
+                bar.get_x() + bar.get_width() / 2 + horizontal_shift,
+                mean - 0.105,
                 f"{mean:.2f}",
                 ha="center",
                 va="top",
-                fontsize=6.2,
+                fontsize=10,
                 color="white",
                 bbox={
                     "facecolor": colour,
                     "edgecolor": "none",
-                    "pad": 0.35,
-                    "alpha": 0.82,
+                    "pad": 0.22,
+                    "alpha": 1.0,
                 },
                 zorder=6,
             )
@@ -455,21 +512,23 @@ def figure_by_family(values: dict[str, object]) -> None:
     for position, difference in zip(positions, differences, strict=True):
         ax.text(
             position,
-            100.145,
+            100.105,
             f"{difference:+.2f}",
             ha="center",
             va="center",
-            fontsize=7.7,
+            fontsize=10.5,
             fontweight="bold",
             zorder=7,
         )
 
     ax.set_xticks(positions, CLASSES)
-    ax.set_ylabel(quality_axis_label(), labelpad=4)
+    ax.set_ylabel(quality_axis_label(), labelpad=4, fontsize=10)
+    ax.yaxis.label.set_y(0.455)
     ax.set_ylim(96.5, 100.25)
     ax.set_yticks([96.5, 97, 98, 99, 100])
     ax.set_xlim(-0.55, 3.55)
-    ax.tick_params(axis="x", pad=3)
+    ax.tick_params(axis="x", pad=3, labelsize=10)
+    ax.tick_params(axis="y", labelsize=10)
     prepare_axis(ax)
     handles = [
         Patch(facecolor=C_CLASS, edgecolor=C_CLASS, label="Class GEP"),
@@ -483,10 +542,8 @@ def figure_by_family(values: dict[str, object]) -> None:
             [0],
             [0],
             color=C_BASELINE,
-            linestyle="none",
-            marker="_",
-            markersize=10,
-            markeredgewidth=1.2,
+            linestyle="-",
+            linewidth=1.35,
             label="Class-label rule",
         ),
     ]
@@ -495,15 +552,17 @@ def figure_by_family(values: dict[str, object]) -> None:
         handles,
         labels,
         loc="lower center",
-        bbox_to_anchor=(0.56, 0.015),
+        bbox_to_anchor=(0.56, 0.045),
         frameon=False,
         ncol=3,
-        columnspacing=0.75,
-        handlelength=1.4,
+        columnspacing=0.55,
+        handlelength=1.2,
         borderaxespad=0,
+        prop={"size": 10},
     )
-    fig.subplots_adjust(left=0.14, right=0.99, bottom=0.28, top=0.93)
+    fig.subplots_adjust(left=0.16, right=0.99, bottom=0.32, top=0.91)
     assert np.allclose(fig.get_size_inches(), (FIG_W_FULL, 2.6))
+    report_smallest_font(fig, "f3_by_family")
     save_and_report(fig, "f3_by_family")
 
 
