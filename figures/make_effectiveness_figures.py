@@ -432,10 +432,10 @@ def figure_overall_effectiveness(values: dict[str, object]) -> None:
         ),
         ax.text(
             4.90,
-            universal_maxpw,
+            universal_maxpw + 0.07,
             f"MAXPW: {universal_maxpw:.2f}\n(label-free)",
             ha="right",
-            va="center",
+            va="bottom",
             fontsize=10,
             color=C_BASELINE,
             linespacing=0.9,
@@ -522,9 +522,9 @@ def figure_by_family(values: dict[str, object]) -> None:
 
     error_style = {
         "ecolor": "black",
-        "elinewidth": 0.8,
-        "capsize": 2,
-        "capthick": 0.8,
+        "elinewidth": 0.55,
+        "capsize": 1.25,
+        "capthick": 0.55,
     }
     class_bars = ax.bar(
         positions - offset,
