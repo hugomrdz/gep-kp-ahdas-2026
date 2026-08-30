@@ -1,0 +1,3 @@
+regime,n_models,models_improving_generations_21_25,fraction_improving_generations_21_25,definition
+Class,120,4,0.03333333333333333,at least one stored mean_quality in generations 21-25 strictly exceeds generation 20
+Global,30,14,0.4666666666666667,at least one stored mean_quality in generations 21-25 strictly exceeds generation 20

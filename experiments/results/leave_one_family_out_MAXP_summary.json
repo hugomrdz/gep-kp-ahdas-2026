@@ -1,0 +1,67 @@
+{
+  "completed": true,
+  "held_out_family": "MAXP",
+  "n_models": 30,
+  "seed_formula": "20,260,731 + run - 1 + 402,018",
+  "phase_wall_seconds_this_invocation": 80.13533133396413,
+  "distinct_simplified_expressions": 30,
+  "behaviourally_distinct_models": 27,
+  "mean_orf": 10.066666666666666,
+  "scope_summary": [
+    {
+      "held_out_family": "MAXP",
+      "scope": "All",
+      "mean_quality_pct": 98.85922310796722,
+      "sd_run_means_pct": 0.19885355266986882,
+      "pooled_exact_rate_pct": 62.511111111111106,
+      "baseline_minus_variant_mean_pp": -0.030063246938352012,
+      "baseline_minus_variant_sd_pp": 0.32383553170236334,
+      "baseline_minus_variant_ci95_low_pp": -0.15098542177633675,
+      "baseline_minus_variant_ci95_high_pp": 0.09085892789963272
+    },
+    {
+      "held_out_family": "MAXP",
+      "scope": "DEF",
+      "mean_quality_pct": 99.21919732648999,
+      "sd_run_means_pct": 0.3586652315958168,
+      "pooled_exact_rate_pct": 75.19999999999999,
+      "baseline_minus_variant_mean_pp": -0.06649209499188516,
+      "baseline_minus_variant_sd_pp": 0.5490395205495399,
+      "baseline_minus_variant_ci95_low_pp": -0.27150682128780834,
+      "baseline_minus_variant_ci95_high_pp": 0.13852263130403802
+    },
+    {
+      "held_out_family": "MAXP",
+      "scope": "MAXP",
+      "mean_quality_pct": 99.8519529050578,
+      "sd_run_means_pct": 0.17793341872893537,
+      "pooled_exact_rate_pct": 88.97777777777779,
+      "baseline_minus_variant_mean_pp": -0.02954522060615877,
+      "baseline_minus_variant_sd_pp": 0.2968383508506753,
+      "baseline_minus_variant_ci95_low_pp": -0.1403864824389549,
+      "baseline_minus_variant_ci95_high_pp": 0.08129604122663737
+    },
+    {
+      "held_out_family": "MAXP",
+      "scope": "MAXPW",
+      "mean_quality_pct": 99.36928895760794,
+      "sd_run_means_pct": 0.31576489562346627,
+      "pooled_exact_rate_pct": 73.5111111111111,
+      "baseline_minus_variant_mean_pp": -0.15714633364622585,
+      "baseline_minus_variant_sd_pp": 0.5662828751742673,
+      "baseline_minus_variant_ci95_low_pp": -0.36859983437731847,
+      "baseline_minus_variant_ci95_high_pp": 0.05430716708486674
+    },
+    {
+      "held_out_family": "MAXP",
+      "scope": "MINW",
+      "mean_quality_pct": 96.9964532427132,
+      "sd_run_means_pct": 0.36811900294401195,
+      "pooled_exact_rate_pct": 12.355555555555554,
+      "baseline_minus_variant_mean_pp": 0.13293066149084562,
+      "baseline_minus_variant_sd_pp": 0.5387690641084145,
+      "baseline_minus_variant_ci95_low_pp": -0.0682490133426546,
+      "baseline_minus_variant_ci95_high_pp": 0.33411033632434584
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the associated paper."
+type: software
+title: "GEP Generation Hyper-Heuristic for the 0/1 Knapsack Problem"
+version: 1.0.0
+date-released: 2026-08-30
+license: MIT
+repository-code: "https://github.com/hugomrdz/gep-kp-ahdas-2026"
+authors:
+  - family-names: Moreno-Rodriguez
+    given-names: Hugo A.
+  - family-names: Ortiz-Bayliss
+    given-names: José Carlos
+preferred-citation:
+  type: conference-paper
+  title: "A Preliminary Study on Gene Expression Programming as a Generation Hyper-Heuristic for Solving the 0/1 Knapsack Problem"
+  authors:
+    - family-names: Moreno-Rodriguez
+      given-names: Hugo A.
+    - family-names: Ortiz-Bayliss
+      given-names: José Carlos
+  year: 2026
+  collection-title: "AHDAS 2026, MICAI 2026 Workshops"
+  publisher:
+    name: Springer

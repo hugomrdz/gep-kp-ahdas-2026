@@ -1,0 +1,67 @@
+{
+  "completed": true,
+  "held_out_family": "DEF",
+  "n_models": 30,
+  "seed_formula": "20,260,731 + run - 1 + 401,009",
+  "phase_wall_seconds_this_invocation": 77.14535949996207,
+  "distinct_simplified_expressions": 28,
+  "behaviourally_distinct_models": 25,
+  "mean_orf": 9.866666666666667,
+  "scope_summary": [
+    {
+      "held_out_family": "DEF",
+      "scope": "All",
+      "mean_quality_pct": 98.79310743472686,
+      "sd_run_means_pct": 0.26998931409745497,
+      "pooled_exact_rate_pct": 61.44444444444444,
+      "baseline_minus_variant_mean_pp": 0.03605242630201578,
+      "baseline_minus_variant_sd_pp": 0.46448557838385285,
+      "baseline_minus_variant_ci95_low_pp": -0.13738933910215037,
+      "baseline_minus_variant_ci95_high_pp": 0.20949419170618191
+    },
+    {
+      "held_out_family": "DEF",
+      "scope": "DEF",
+      "mean_quality_pct": 98.96281002452442,
+      "sd_run_means_pct": 0.5819911796110021,
+      "pooled_exact_rate_pct": 71.82222222222222,
+      "baseline_minus_variant_mean_pp": 0.189895206973686,
+      "baseline_minus_variant_sd_pp": 0.7774882637934307,
+      "baseline_minus_variant_ci95_low_pp": -0.10042368198418156,
+      "baseline_minus_variant_ci95_high_pp": 0.48021409593155356
+    },
+    {
+      "held_out_family": "DEF",
+      "scope": "MAXP",
+      "mean_quality_pct": 99.78497931830591,
+      "sd_run_means_pct": 0.29263513053855983,
+      "pooled_exact_rate_pct": 87.59999999999998,
+      "baseline_minus_variant_mean_pp": 0.03742836614567864,
+      "baseline_minus_variant_sd_pp": 0.3913796983510906,
+      "baseline_minus_variant_ci95_low_pp": -0.10871521502115265,
+      "baseline_minus_variant_ci95_high_pp": 0.18357194731250992
+    },
+    {
+      "held_out_family": "DEF",
+      "scope": "MAXPW",
+      "mean_quality_pct": 99.35247680317795,
+      "sd_run_means_pct": 0.28322534942215316,
+      "pooled_exact_rate_pct": 73.28888888888888,
+      "baseline_minus_variant_mean_pp": -0.14033417921624364,
+      "baseline_minus_variant_sd_pp": 0.6062117461452069,
+      "baseline_minus_variant_ci95_low_pp": -0.3666973654017074,
+      "baseline_minus_variant_ci95_high_pp": 0.08602900696922011
+    },
+    {
+      "held_out_family": "DEF",
+      "scope": "MINW",
+      "mean_quality_pct": 97.07216359289912,
+      "sd_run_means_pct": 0.3078025950733903,
+      "pooled_exact_rate_pct": 13.066666666666665,
+      "baseline_minus_variant_mean_pp": 0.05722031130492553,
+      "baseline_minus_variant_sd_pp": 0.5852878012027013,
+      "baseline_minus_variant_ci95_low_pp": -0.16132974543381803,
+      "baseline_minus_variant_ci95_high_pp": 0.2757703680436691
+    }
+  ]
+}

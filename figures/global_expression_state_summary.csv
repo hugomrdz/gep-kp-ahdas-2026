@@ -1,0 +1,2 @@
+n_runs,mean_distinct_expressions,sd_distinct_expressions,min_distinct_expressions,max_distinct_expressions,total_distinct_expression_states
+30,7.866666666666666,2.1929877797878516,3,12,236

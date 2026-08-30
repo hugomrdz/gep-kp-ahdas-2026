@@ -1,0 +1,31 @@
+{
+  "aggregation": "30-run arithmetic mean quality for each stochastic method-instance pair",
+  "friedman": {
+    "chi_square": 491.56227272727307,
+    "df": 3,
+    "p": 3.2152805450942515e-106
+  },
+  "iman_davenport": {
+    "F": 359.8519669739356,
+    "df1": 3,
+    "df2": 897,
+    "p": 2.2905862442317228e-153
+  },
+  "mcnemar": {
+    "table_rows_class_yes_no_columns_global_yes_no": [
+      [
+        168,
+        80
+      ],
+      [
+        22,
+        30
+      ]
+    ],
+    "b": 80,
+    "c": 22,
+    "exact_binomial_used": false,
+    "statistic": 31.852941176470587,
+    "p": 1.6629766822963764e-08
+  }
+}

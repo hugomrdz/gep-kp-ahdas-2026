@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,landscape,margin=0.45in]{geometry}
+\usepackage{booktabs,array}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{document}
+\begin{table}[!t]
+\centering
+\caption{Balanced 300-instance holdout results. Each cell reports mean quality $Q$, sample SD of the 30 run-level means, exact-solution rate, and worst-case quality; all values are percentages.}
+\label{tab:gep-holdout-summary}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Class & Class GEP & Global GEP & Class rule & Universal MAXPW \\
+\midrule
+DEF & \shortstack{$Q$=\textbf{99.7943}; $SD$=0.0000\\Exact=81.33; Worst=97.2887} & \shortstack{$Q$=99.1527; $SD$=0.4711\\Exact=73.82; Worst=80.8930} & \shortstack{$Q$=\textbf{99.7943}; $SD$=--\\Exact=81.33; Worst=97.2887} & \shortstack{$Q$=89.5946; $SD$=--\\Exact=0.00; Worst=83.4746} \\
+MAXP & \shortstack{$Q$=\textbf{99.9275}; $SD$=0.0084\\Exact=91.96; Worst=96.3512} & \shortstack{$Q$=99.8224; $SD$=0.1901\\Exact=88.27; Worst=88.2353} & \shortstack{$Q$=99.9260; $SD$=--\\Exact=92.00; Worst=96.3512} & \shortstack{$Q$=90.3188; $SD$=--\\Exact=0.00; Worst=83.4897} \\
+MAXPW & \shortstack{$Q$=99.7805; $SD$=0.1217\\Exact=85.42; Worst=94.4359} & \shortstack{$Q$=99.2121; $SD$=0.5064\\Exact=70.62; Worst=84.8790} & \shortstack{$Q$=\textbf{99.9036}; $SD$=--\\Exact=88.00; Worst=98.8382} & \shortstack{$Q$=\textbf{99.9036}; $SD$=--\\Exact=88.00; Worst=98.8382} \\
+MINW & \shortstack{$Q$=99.7962; $SD$=0.1048\\Exact=71.82; Worst=91.7910} & \shortstack{$Q$=97.1294; $SD$=0.4348\\Exact=13.73; Worst=85.6695} & \shortstack{$Q$=\textbf{99.8315}; $SD$=--\\Exact=69.33; Worst=98.1702} & \shortstack{$Q$=93.5581; $SD$=--\\Exact=0.00; Worst=90.5028} \\
+All classes & \shortstack{$Q$=99.8246; $SD$=0.0321\\Exact=82.63; Worst=91.7910} & \shortstack{$Q$=98.8292; $SD$=0.3023\\Exact=61.61; Worst=80.8930} & \shortstack{$Q$=\textbf{99.8639}; $SD$=--\\Exact=82.67; Worst=96.3512} & \shortstack{$Q$=93.3438; $SD$=--\\Exact=22.00; Worst=83.4746} \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}
+\small
+\textit{Statistical note.} The evolutionary run is the unit of uncertainty; instance outcomes are not independent runs. Deterministic baselines have no SD.\\
+\textit{Specialist diagnostic.} On these same 300 balanced Test instances: mean=99.9067\%, exact=89.41\%, worst=39.8034\%; this is an in-sample fitting diagnostic, not a holdout estimate.
+\end{minipage}
+\end{table}
+\clearpage
+\begin{table}[!t]
+\centering
+\caption{Representative recovered formulas. The displayed run has the highest relevant holdout mean; ties prefer the shorter ORF and then the lower run number. Summary metrics in Table~\ref{tab:gep-holdout-summary} use all 30 runs.}
+\label{tab:gep-recovered-formulas}
+\begin{tabular}{@{}lccp{8.2cm}@{}}
+\toprule
+Formula scope & Selected run & ORF length & Simplified expression \\
+\midrule
+Class GEP: DEF & 1 & 1 & \texttt{\detokenize{O}} \\
+Class GEP: MAXP & 17 & 5 & \texttt{\detokenize{C*P - W}} \\
+Class GEP: MAXPW & 1 & 3 & \texttt{\detokenize{P/W}} \\
+Class GEP: MINW & 5 & 5 & \texttt{\detokenize{MW/W + P}} \\
+Global GEP: All classes & 19 & 11 & \texttt{\detokenize{(-MW + P*(MW + 1))/(P*W)}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

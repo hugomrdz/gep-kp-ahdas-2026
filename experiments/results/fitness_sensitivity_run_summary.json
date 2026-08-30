@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "command": ".venv/bin/python experiments/fitness_sensitivity.py",
+  "total_wall_seconds": 680.6464662920916,
+  "evolution_and_checkpoint_seconds": 679.7495507079875,
+  "phase_wall_seconds": {
+    "q10_0.00_parsimony_1e-5": 160.98443191603292,
+    "q10_0.10_parsimony_1e-5": 167.36056525004096,
+    "q10_0.05_parsimony_0": 193.61979700007942,
+    "q10_0.05_parsimony_1e-4": 157.7739483329933
+  },
+  "stored_baseline_models": 150,
+  "new_models": 600,
+  "summary_rows": 50,
+  "seed_scheme": {
+    "base": "20,260,731 + run - 1",
+    "Class": "+ 200,000 + 1009*k (k=0..3)",
+    "Global": "+ 400,000"
+  }
+}

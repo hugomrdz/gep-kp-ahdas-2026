@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "command": ".venv/bin/python experiments/leave_one_family_out.py",
+  "total_command_wall_seconds": 305.643944124924,
+  "phase_wall_seconds": {
+    "DEF": 77.14535949996207,
+    "MAXP": 80.13533133396413,
+    "MAXPW": 74.85823445790447,
+    "MINW": 73.25806220795494
+  },
+  "seed_offsets": {
+    "DEF": 401009,
+    "MAXP": 402018,
+    "MAXPW": 403027,
+    "MINW": 404036
+  }
+}

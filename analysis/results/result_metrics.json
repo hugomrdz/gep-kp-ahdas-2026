@@ -1,0 +1,143 @@
+{
+  "source_files": {
+    "models": "results/gep_generalization_models.csv",
+    "evaluations": "results/gep_generalization_evaluations.csv",
+    "histories": "results/gep_generalization_histories.csv",
+    "baselines": "results/gep_generalization_baselines.csv"
+  },
+  "counts": {
+    "models": 15150,
+    "evaluations": 45000,
+    "history_rows": 5160
+  },
+  "headline": {
+    "Class": {
+      "scope": "300-instance balanced holdout; 9,000 run-instance outcomes",
+      "mean_quality_pct": 99.8246313858597,
+      "sd_run_means_pct": 0.03209778521531968,
+      "exact_rate_pct": 82.63333333333334
+    },
+    "Global": {
+      "scope": "300-instance balanced holdout; 9,000 run-instance outcomes",
+      "mean_quality_pct": 98.82915986102884,
+      "sd_run_means_pct": 0.30225269960302903,
+      "exact_rate_pct": 61.611111111111114
+    },
+    "Class-label rule": {
+      "scope": "300-instance balanced holdout; deterministic",
+      "mean_quality_pct": 99.86385943647545,
+      "exact_rate_pct": 82.66666666666667
+    },
+    "Universal MAXPW": {
+      "scope": "300-instance balanced holdout; deterministic",
+      "mean_quality_pct": 93.34378715744522,
+      "exact_rate_pct": 22.0
+    },
+    "Specialist": {
+      "scope": "all 400 supplied Test files; fitted; 12,000 run-instance outcomes",
+      "mean_quality_pct": 99.88991197875106,
+      "sd_run_means_pct": 0.05255828976115834,
+      "exact_rate_pct": 89.43333333333334
+    }
+  },
+  "per_family": {
+    "DEF": {
+      "Class": {
+        "mean_quality_pct": 99.79432854035197,
+        "sd_run_means_pct": 2.890758581290855e-14,
+        "exact_rate_pct": 81.33333333333333
+      },
+      "Global": {
+        "mean_quality_pct": 99.1527052314981,
+        "sd_run_means_pct": 0.47106391721452817,
+        "exact_rate_pct": 73.82222222222222
+      },
+      "Class-label rule": {
+        "mean_quality_pct": 99.79432854035196
+      }
+    },
+    "MAXP": {
+      "Class": {
+        "mean_quality_pct": 99.9274949697915,
+        "sd_run_means_pct": 0.008437956547511376,
+        "exact_rate_pct": 91.95555555555556
+      },
+      "Global": {
+        "mean_quality_pct": 99.82240768445165,
+        "sd_run_means_pct": 0.1900789806165535,
+        "exact_rate_pct": 88.26666666666667
+      },
+      "Class-label rule": {
+        "mean_quality_pct": 99.92604638365694
+      }
+    },
+    "MAXPW": {
+      "Class": {
+        "mean_quality_pct": 99.78052332146862,
+        "sd_run_means_pct": 0.12168660789580914,
+        "exact_rate_pct": 85.42222222222222
+      },
+      "Global": {
+        "mean_quality_pct": 99.2121426239617,
+        "sd_run_means_pct": 0.5063909309371298,
+        "exact_rate_pct": 70.62222222222222
+      },
+      "Class-label rule": {
+        "mean_quality_pct": 99.90359484709202
+      }
+    },
+    "MINW": {
+      "Class": {
+        "mean_quality_pct": 99.7961787118267,
+        "sd_run_means_pct": 0.1048215090878517,
+        "exact_rate_pct": 71.82222222222222
+      },
+      "Global": {
+        "mean_quality_pct": 97.12938390420406,
+        "sd_run_means_pct": 0.434825132321154,
+        "exact_rate_pct": 13.733333333333334
+      },
+      "Class-label rule": {
+        "mean_quality_pct": 99.83146797480093
+      }
+    }
+  },
+  "paired_class_minus_global_pp": {
+    "n_runs": 30,
+    "mean": 0.9954715248308411,
+    "sd": 0.30869849657689763,
+    "min": 0.6488711056215957,
+    "max": 2.0729846176707256,
+    "ci95_low": 0.8802016118010282,
+    "ci95_high": 1.110741437860654
+  },
+  "generalization_gap_pp": {
+    "Class": {
+      "n_runs": 30,
+      "mean": 0.07474139302286649,
+      "sd": 0.04481891534245549,
+      "min": 0.0037431118204409586,
+      "max": 0.18894843032236963,
+      "ci95_low": 0.058005734991151844,
+      "ci95_high": 0.09147705105458113
+    },
+    "Global": {
+      "n_runs": 30,
+      "mean": 0.38088134769228976,
+      "sd": 0.12724743915086592,
+      "min": 0.17624347193692813,
+      "max": 0.7905797797043164,
+      "ci95_low": 0.3333663730266035,
+      "ci95_high": 0.42839632235797603
+    }
+  },
+  "timing": {
+    "sum_model_fit_seconds": 341.7379758224408,
+    "median_global_to_specialist_ratio": 840.4466299955031,
+    "end_to_end_wall_clock": "not recorded"
+  },
+  "validations": {
+    "all_packings_feasible": true,
+    "no_profit_above_oracle": true
+  }
+}

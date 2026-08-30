@@ -1,0 +1,66 @@
+{
+  "completed": true,
+  "command": ".venv/bin/python experiments/unary_minus.py",
+  "campaign_wall_seconds": 113.24940412503202,
+  "n_models": 30,
+  "tail_rule": "t = 8(2 - 1) + 1 = 9",
+  "models_with_neg_in_executable_orf": 9,
+  "models_ascending_weight_on_all_75_minw": 1,
+  "ascending_weight_definition": "Kendall tau_b(scores, -raw_weight) == 1 on all 75 MINW holdouts",
+  "distinct_simplified_expressions": 29,
+  "behaviourally_distinct_models": 25,
+  "mean_orf": 9.1,
+  "seed_formula": "20,260,731 + run - 1 + 400,000",
+  "summary": [
+    {
+      "scope": "All",
+      "mean_quality_pct": 97.82288912427416,
+      "sd_run_means_pct": 4.79468369282222,
+      "pooled_exact_rate_pct": 59.12222222222222,
+      "baseline_minus_variant_mean_pp": 1.0062707367547161,
+      "baseline_minus_variant_sd_pp": 4.836956050069232,
+      "baseline_minus_variant_ci95_low_pp": -0.7998783355703551,
+      "baseline_minus_variant_ci95_high_pp": 2.8124198090797874
+    },
+    {
+      "scope": "DEF",
+      "mean_quality_pct": 98.42490522591085,
+      "sd_run_means_pct": 3.4436756888054565,
+      "pooled_exact_rate_pct": 71.55555555555557,
+      "baseline_minus_variant_mean_pp": 0.7278000055872639,
+      "baseline_minus_variant_sd_pp": 3.436586706679987,
+      "baseline_minus_variant_ci95_low_pp": -0.5554425601883523,
+      "baseline_minus_variant_ci95_high_pp": 2.01104257136288
+    },
+    {
+      "scope": "MAXP",
+      "mean_quality_pct": 99.0709725084099,
+      "sd_run_means_pct": 4.21570148738294,
+      "pooled_exact_rate_pct": 85.73333333333335,
+      "baseline_minus_variant_mean_pp": 0.7514351760417227,
+      "baseline_minus_variant_sd_pp": 4.16611436542515,
+      "baseline_minus_variant_ci95_low_pp": -0.8042174944441062,
+      "baseline_minus_variant_ci95_high_pp": 2.3070878465275517
+    },
+    {
+      "scope": "MAXPW",
+      "mean_quality_pct": 96.875514922026,
+      "sd_run_means_pct": 12.037922691841821,
+      "pooled_exact_rate_pct": 66.26666666666667,
+      "baseline_minus_variant_mean_pp": 2.33662770193568,
+      "baseline_minus_variant_sd_pp": 12.094144228557516,
+      "baseline_minus_variant_ci95_low_pp": -2.1793999718452546,
+      "baseline_minus_variant_ci95_high_pp": 6.852655375716614
+    },
+    {
+      "scope": "MINW",
+      "mean_quality_pct": 96.92016384074985,
+      "sd_run_means_pct": 1.3054387654173552,
+      "pooled_exact_rate_pct": 12.933333333333337,
+      "baseline_minus_variant_mean_pp": 0.20922006345419106,
+      "baseline_minus_variant_sd_pp": 1.247545988291321,
+      "baseline_minus_variant_ci95_low_pp": -0.25662126446173694,
+      "baseline_minus_variant_ci95_high_pp": 0.6750613913701191
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "n_files": 50,
+  "n_items_values": [
+    100
+  ],
+  "capacity_values": [
+    128
+  ],
+  "sets": {
+    "Set A": 10,
+    "Set B": 10,
+    "Set C": 10,
+    "Set D": 10,
+    "Set E": 10
+  },
+  "filename_labels": {
+    "DEF": 10,
+    "MARK": 10,
+    "MAXP": 10,
+    "MAXPW": 10,
+    "MIN": 10
+  },
+  "dp_oracle_completed_files": 50,
+  "dp_mismatches": 0,
+  "eligible_for_same_protocol": false,
+  "reason": "The 50 files have no Train/Test assignments, only 10 files per set, and include MARK rather than the study's four-family MINW convention. Creating a split or mapping would introduce a different research design.",
+  "same_generator_provenance": "The source collection does not provide an upstream generator version, URL, or checksum manifest."
+}
