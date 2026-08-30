@@ -350,20 +350,6 @@ def figure_overall_effectiveness(values: dict[str, object]) -> None:
 
     fig, ax = plt.subplots(figsize=(FIG_W_FULL, 2.6))
     positions = np.array([0.0, 1.3, 2.6])
-    ax.axvspan(
-        positions[0] - 0.46,
-        positions[0] + 0.46,
-        color=C_CLASS,
-        alpha=0.055,
-        zorder=0,
-    )
-    ax.axvspan(
-        positions[1] - 0.46,
-        positions[1] + 0.46,
-        color=C_GLOBAL,
-        alpha=0.055,
-        zorder=0,
-    )
 
     bar_specs = (
         (C_CLASS, "", C_CLASS),
@@ -554,19 +540,13 @@ def figure_by_family(values: dict[str, object]) -> None:
     for position, reference in zip(
         positions, class_rule.to_numpy(dtype=float), strict=True
     ):
-        reference_line = ax.hlines(
+        ax.hlines(
             reference,
             position - group_half_width,
             position + group_half_width,
             color=C_BASELINE,
             linewidth=1.35,
             zorder=7,
-        )
-        reference_line.set_path_effects(
-            [
-                path_effects.Stroke(linewidth=2.8, foreground="white"),
-                path_effects.Normal(),
-            ]
         )
 
     value_labels_and_bars = []
