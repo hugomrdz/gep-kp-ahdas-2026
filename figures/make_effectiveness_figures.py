@@ -257,6 +257,48 @@ def report_smallest_font(fig, name: str) -> float:
     return smallest
 
 
+def assert_text_clearance(fig, ax, text_artists, bar_artists, name: str) -> None:
+    """Verify that labels stay inside their bars or completely clear of them."""
+
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    axes_box = ax.get_window_extent(renderer)
+    for text_artist in text_artists:
+        text_box = text_artist.get_window_extent(renderer)
+        if text_box.x0 < axes_box.x0 or text_box.x1 > axes_box.x1:
+            raise RuntimeError(f"{name}: annotation is clipped by the axes")
+        for bar_artist in bar_artists:
+            bar_box = bar_artist.get_window_extent(renderer)
+            if text_box.overlaps(bar_box):
+                raise RuntimeError(f"{name}: annotation overlaps a bar")
+
+
+def assert_labels_inside_bars(fig, labels_and_bars, name: str) -> None:
+    """Fail if a numeric label extends beyond its own bar's horizontal edges."""
+
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for label, bar in labels_and_bars:
+        label_box = label.get_window_extent(renderer)
+        bar_box = bar.get_window_extent(renderer)
+        if label_box.x0 < bar_box.x0 or label_box.x1 > bar_box.x1:
+            raise RuntimeError(
+                f"{name}: value label {label.get_text()!r} exceeds its bar "
+                f"({label_box.width:.2f}px label vs {bar_box.width:.2f}px bar)"
+            )
+
+
+def assert_tick_labels_disjoint(fig, tick_labels, name: str) -> None:
+    """Fail if adjacent categorical tick labels collide after final layout."""
+
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    boxes = [label.get_window_extent(renderer) for label in tick_labels]
+    for left_box, right_box in zip(boxes, boxes[1:]):
+        if left_box.overlaps(right_box):
+            raise RuntimeError(f"{name}: adjacent x-axis labels overlap")
+
+
 def save_and_report(fig, name: str) -> None:
     """Use figstyle.save, report all sizes, and enforce the 500 KB PDF ceiling."""
 
@@ -307,22 +349,35 @@ def figure_overall_effectiveness(values: dict[str, object]) -> None:
     )
 
     fig, ax = plt.subplots(figsize=(FIG_W_FULL, 2.6))
-    positions = np.arange(3)
-    ax.axvspan(-0.46, 0.46, color=C_CLASS, alpha=0.055, zorder=0)
-    ax.axvspan(0.54, 1.46, color=C_GLOBAL, alpha=0.055, zorder=0)
+    positions = np.array([0.0, 1.3, 2.6])
+    ax.axvspan(
+        positions[0] - 0.46,
+        positions[0] + 0.46,
+        color=C_CLASS,
+        alpha=0.055,
+        zorder=0,
+    )
+    ax.axvspan(
+        positions[1] - 0.46,
+        positions[1] + 0.46,
+        color=C_GLOBAL,
+        alpha=0.055,
+        zorder=0,
+    )
 
     bar_specs = (
         (C_CLASS, "", C_CLASS),
         (C_GLOBAL, "\\\\", "white"),
         (C_SPECIALIST, "///", "white"),
     )
+    bar_artists = []
     for position, mean, sd, (colour, hatch, edgecolour) in zip(
         positions, means, standard_deviations, bar_specs, strict=True
     ):
         bar = ax.bar(
             position,
             mean,
-            width=0.88,
+            width=0.96,
             color=colour,
             edgecolor=edgecolour,
             linewidth=0.6,
@@ -336,6 +391,7 @@ def figure_overall_effectiveness(values: dict[str, object]) -> None:
             },
             zorder=3,
         )[0]
+        bar_artists.append(bar)
         ax.text(
             position,
             mean + sd + 0.07,
@@ -362,41 +418,48 @@ def figure_overall_effectiveness(values: dict[str, object]) -> None:
         linewidth=1.0,
         zorder=2,
     )
-    ax.text(
-        3.68,
-        class_rule - 0.08,
-        f"class-label: {class_rule:.2f}\n(uses label)",
-        ha="right",
-        va="top",
-        fontsize=10,
-        color=C_BASELINE,
-        linespacing=0.9,
-        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.15},
-        zorder=6,
-    )
-    ax.text(
-        3.68,
-        universal_maxpw,
-        f"MAXPW: {universal_maxpw:.2f}\n(label-free)",
-        ha="right",
-        va="center",
-        fontsize=10,
-        color=C_BASELINE,
-        linespacing=0.9,
-        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.15},
-        zorder=6,
-    )
+    reference_annotations = [
+        ax.text(
+            4.90,
+            class_rule - 0.08,
+            f"class-label: {class_rule:.2f}\n(uses label)",
+            ha="right",
+            va="top",
+            fontsize=10,
+            color=C_BASELINE,
+            linespacing=0.9,
+            zorder=6,
+        ),
+        ax.text(
+            4.90,
+            universal_maxpw,
+            f"MAXPW: {universal_maxpw:.2f}\n(label-free)",
+            ha="right",
+            va="center",
+            fontsize=10,
+            color=C_BASELINE,
+            linespacing=0.9,
+            zorder=6,
+        ),
+    ]
 
-    ax.text(
-        0,
+    label_using_tag = ax.text(
+        positions[0],
         92.06,
-        "uses family\nlabel",
+        "uses\nfamily\nlabel",
         ha="center",
         va="bottom",
         fontsize=10,
-        linespacing=0.75,
+        linespacing=0.68,
     )
-    ax.text(1, 92.14, "label-free", ha="center", va="bottom", fontsize=10)
+    label_free_tag = ax.text(
+        positions[1],
+        92.14,
+        "label-free",
+        ha="center",
+        va="bottom",
+        fontsize=10,
+    )
     ax.set_xticks(
         positions,
         ["Class GEP\n(4 formulas)", "Global GEP\n(1 formula)", "Specialist\n(fitted)"],
@@ -404,12 +467,29 @@ def figure_overall_effectiveness(values: dict[str, object]) -> None:
     ax.set_ylabel(quality_axis_label(), labelpad=4, fontsize=10)
     ax.set_ylim(92, 100.2)
     ax.set_yticks([92, 94, 96, 98, 100])
-    ax.set_xlim(-0.55, 3.75)
+    # Reserve genuine whitespace for the direct labels instead of masking the
+    # Specialist bar with an opaque annotation background.
+    ax.set_xlim(-0.55, 5.00)
     ax.tick_params(axis="x", pad=4, labelsize=10)
     ax.tick_params(axis="y", labelsize=10)
     prepare_axis(ax)
     fig.subplots_adjust(left=0.16, right=0.99, bottom=0.28, top=0.91)
     assert np.allclose(fig.get_size_inches(), (FIG_W_FULL, 2.6))
+    assert_text_clearance(
+        fig,
+        ax,
+        reference_annotations,
+        bar_artists,
+        "f2_overall_effectiveness",
+    )
+    assert_tick_labels_disjoint(
+        fig, ax.get_xticklabels(), "f2_overall_effectiveness"
+    )
+    assert_labels_inside_bars(
+        fig,
+        [(label_using_tag, bar_artists[0]), (label_free_tag, bar_artists[1])],
+        "f2_overall_effectiveness",
+    )
     report_smallest_font(fig, "f2_overall_effectiveness")
     save_and_report(fig, "f2_overall_effectiveness")
 
@@ -418,7 +498,9 @@ def figure_by_family(values: dict[str, object]) -> None:
     family_stats: pd.DataFrame = values["family_stats"]
     class_rule: pd.Series = values["class_rule_by_family"]
     positions = np.arange(len(CLASSES), dtype=float)
-    width = 0.32
+    width = 0.44
+    offset = 0.235
+    group_half_width = offset + width / 2
 
     class_means = np.array(
         [family_stats.loc[("Class", family), "mean"] for family in CLASSES]
@@ -445,7 +527,7 @@ def figure_by_family(values: dict[str, object]) -> None:
         "capthick": 0.8,
     }
     class_bars = ax.bar(
-        positions - width / 2,
+        positions - offset,
         class_means,
         width=width,
         color=C_CLASS,
@@ -457,7 +539,7 @@ def figure_by_family(values: dict[str, object]) -> None:
         zorder=3,
     )
     global_bars = ax.bar(
-        positions + width / 2,
+        positions + offset,
         global_means,
         width=width,
         color=C_GLOBAL,
@@ -474,8 +556,8 @@ def figure_by_family(values: dict[str, object]) -> None:
     ):
         reference_line = ax.hlines(
             reference,
-            position - width,
-            position + width,
+            position - group_half_width,
+            position + group_half_width,
             color=C_BASELINE,
             linewidth=1.35,
             zorder=7,
@@ -487,27 +569,28 @@ def figure_by_family(values: dict[str, object]) -> None:
             ]
         )
 
-    for bars, means, colour, horizontal_shift in (
-        (class_bars, class_means, C_CLASS, -0.045),
-        (global_bars, global_means, C_GLOBAL, +0.045),
+    value_labels_and_bars = []
+    for bars, means, standard_deviations in (
+        (class_bars, class_means, class_sds),
+        (global_bars, global_means, global_sds),
     ):
-        for bar, mean in zip(bars, means, strict=True):
-            ax.text(
-                bar.get_x() + bar.get_width() / 2 + horizontal_shift,
-                mean - 0.105,
+        for bar, mean, standard_deviation in zip(
+            bars, means, standard_deviations, strict=True
+        ):
+            label = ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                mean - standard_deviation - 0.055,
                 f"{mean:.2f}",
                 ha="center",
                 va="top",
                 fontsize=10,
                 color="white",
-                bbox={
-                    "facecolor": colour,
-                    "edgecolor": "none",
-                    "pad": 0.22,
-                    "alpha": 1.0,
-                },
+                path_effects=[
+                    path_effects.withStroke(linewidth=2, foreground="0.25")
+                ],
                 zorder=6,
             )
+            value_labels_and_bars.append((label, bar))
 
     for position, difference in zip(positions, differences, strict=True):
         ax.text(
@@ -516,7 +599,7 @@ def figure_by_family(values: dict[str, object]) -> None:
             f"{difference:+.2f}",
             ha="center",
             va="center",
-            fontsize=10.5,
+            fontsize=10,
             fontweight="bold",
             zorder=7,
         )
@@ -524,8 +607,8 @@ def figure_by_family(values: dict[str, object]) -> None:
     ax.set_xticks(positions, CLASSES)
     ax.set_ylabel(quality_axis_label(), labelpad=4, fontsize=10)
     ax.yaxis.label.set_y(0.455)
-    ax.set_ylim(96.5, 100.25)
-    ax.set_yticks([96.5, 97, 98, 99, 100])
+    ax.set_ylim(96.0, 100.25)
+    ax.set_yticks([96, 97, 98, 99, 100])
     ax.set_xlim(-0.55, 3.55)
     ax.tick_params(axis="x", pad=3, labelsize=10)
     ax.tick_params(axis="y", labelsize=10)
@@ -562,6 +645,7 @@ def figure_by_family(values: dict[str, object]) -> None:
     )
     fig.subplots_adjust(left=0.16, right=0.99, bottom=0.32, top=0.91)
     assert np.allclose(fig.get_size_inches(), (FIG_W_FULL, 2.6))
+    assert_labels_inside_bars(fig, value_labels_and_bars, "f3_by_family")
     report_smallest_font(fig, "f3_by_family")
     save_and_report(fig, "f3_by_family")
 
